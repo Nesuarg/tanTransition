@@ -34,3 +34,7 @@ yarn-error.log*
 # ide
 .vscode
 .idea
+
+# temporary files
+*.timestamp_*.js
+*.timestamp_*.ts
