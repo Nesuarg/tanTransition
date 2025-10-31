@@ -3,6 +3,7 @@ import { Header } from '@/components/Header'
 import { getProductById } from '@/data/products'
 import { cart } from '@/data/cart'
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 
 export function ProductDetail() {
   const { id } = useParams<{ id: string }>()
@@ -13,7 +14,12 @@ export function ProductDetail() {
 
   if (!product) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="min-h-screen bg-gray-50"
+      >
         <Header />
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="text-center">
@@ -26,7 +32,7 @@ export function ProductDetail() {
             </button>
           </div>
         </main>
-      </div>
+      </motion.div>
     )
   }
 
@@ -37,12 +43,19 @@ export function ProductDetail() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0, transition: { duration: 0.2 } }}
+      className="min-h-screen bg-gray-50"
+    >
       <Header />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <button
+        <motion.button
           onClick={() => navigate('/')}
           className="mb-6 flex items-center text-gray-600 hover:text-gray-900 transition-colors"
+          whileHover={{ x: -4 }}
+          transition={{ type: "spring", stiffness: 400, damping: 25 }}
         >
           <svg
             className="w-5 h-5 mr-2"
@@ -58,19 +71,34 @@ export function ProductDetail() {
             />
           </svg>
           Back to products
-        </button>
+        </motion.button>
 
-        <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+        <motion.div
+          className="bg-white rounded-lg shadow-lg overflow-hidden"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] as any }}
+        >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-8">
-            <div className="aspect-square overflow-hidden rounded-lg bg-gray-100">
+            <motion.div
+              className="aspect-square overflow-hidden rounded-lg bg-gray-100"
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+            >
               <img
                 src={product.image}
                 alt={product.name}
                 className="w-full h-full object-cover"
               />
-            </div>
+            </motion.div>
 
-            <div className="flex flex-col">
+            <motion.div
+              className="flex flex-col"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
               <div className="mb-2">
                 <span className="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
                   {product.category}
@@ -116,22 +144,25 @@ export function ProductDetail() {
               </div>
 
               <div className="mt-auto">
-                <button
+                <motion.button
                   onClick={handleAddToCart}
                   disabled={!product.inStock}
                   className={`w-full py-4 px-6 rounded-lg font-semibold text-lg transition-all ${
                     product.inStock
-                      ? 'bg-primary-600 text-white hover:bg-primary-700 active:scale-95'
+                      ? 'bg-primary-600 text-white hover:bg-primary-700'
                       : 'bg-gray-300 text-gray-500 cursor-not-allowed'
                   }`}
+                  whileHover={product.inStock ? { scale: 1.02 } : {}}
+                  whileTap={product.inStock ? { scale: 0.98 } : {}}
+                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
                 >
                   {addedToCart ? 'Added to Cart! ✓' : 'Add to Cart'}
-                </button>
+                </motion.button>
               </div>
-            </div>
+            </motion.div>
           </div>
-        </div>
+        </motion.div>
       </main>
-    </div>
+    </motion.div>
   )
 }

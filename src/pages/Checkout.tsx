@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { Header } from '@/components/Header'
 import { cart } from '@/data/cart'
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 
 export function Checkout() {
   const navigate = useNavigate()
@@ -25,21 +26,32 @@ export function Checkout() {
 
   if (items.length === 0 && !orderComplete) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="min-h-screen bg-gray-50"
+      >
         <Header />
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="text-center py-16">
+          <motion.div
+            className="text-center py-16"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
             <h2 className="text-2xl font-bold text-gray-900 mb-2">Your cart is empty</h2>
             <p className="text-gray-600 mb-6">Add some products before checkout</p>
-            <button
+            <motion.button
               onClick={() => navigate('/')}
               className="bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
               Continue Shopping
-            </button>
-          </div>
+            </motion.button>
+          </motion.div>
         </main>
-      </div>
+      </motion.div>
     )
   }
 
@@ -64,17 +76,35 @@ export function Checkout() {
 
   if (orderComplete) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="min-h-screen bg-gray-50"
+      >
         <Header />
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="max-w-2xl mx-auto text-center py-16">
+          <motion.div
+            className="max-w-2xl mx-auto text-center py-16"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+          >
             <div className="bg-white rounded-lg shadow-lg p-12">
-              <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg
+              <motion.div
+                className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6"
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 200, delay: 0.2 }}
+              >
+                <motion.svg
                   className="w-12 h-12 text-green-600"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 0.5, delay: 0.4 }}
                 >
                   <path
                     strokeLinecap="round"
@@ -82,36 +112,68 @@ export function Checkout() {
                     strokeWidth={2}
                     d="M5 13l4 4L19 7"
                   />
-                </svg>
-              </div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-4">
+                </motion.svg>
+              </motion.div>
+              <motion.h1
+                className="text-3xl font-bold text-gray-900 mb-4"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 }}
+              >
                 Order Successful!
-              </h1>
-              <p className="text-lg text-gray-600 mb-8">
+              </motion.h1>
+              <motion.p
+                className="text-lg text-gray-600 mb-8"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.6 }}
+              >
                 Thank you for your purchase. Your order has been confirmed and will be shipped soon.
-              </p>
-              <button
+              </motion.p>
+              <motion.button
                 onClick={() => navigate('/')}
                 className="bg-primary-600 text-white px-8 py-3 rounded-lg hover:bg-primary-700 transition-colors font-semibold"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.7 }}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
                 Continue Shopping
-              </button>
+              </motion.button>
             </div>
-          </div>
+          </motion.div>
         </main>
-      </div>
+      </motion.div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="min-h-screen bg-gray-50"
+    >
       <Header />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Checkout</h1>
+        <motion.h1
+          className="text-3xl font-bold text-gray-900 mb-8"
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+        >
+          Checkout
+        </motion.h1>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2">
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <motion.form
+              onSubmit={handleSubmit}
+              className="space-y-6"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+            >
               <div className="bg-white rounded-lg shadow-md p-6">
                 <h2 className="text-xl font-bold text-gray-900 mb-4">
                   Contact Information
@@ -285,22 +347,29 @@ export function Checkout() {
                 </div>
               </div>
 
-              <button
+              <motion.button
                 type="submit"
                 disabled={isProcessing}
                 className={`w-full py-4 rounded-lg font-semibold text-lg transition-all ${
                   isProcessing
                     ? 'bg-gray-400 cursor-not-allowed'
-                    : 'bg-primary-600 text-white hover:bg-primary-700 active:scale-95'
+                    : 'bg-primary-600 text-white hover:bg-primary-700'
                 }`}
+                whileHover={!isProcessing ? { scale: 1.02 } : {}}
+                whileTap={!isProcessing ? { scale: 0.98 } : {}}
               >
                 {isProcessing ? 'Processing...' : 'Complete Order'}
-              </button>
-            </form>
+              </motion.button>
+            </motion.form>
           </div>
 
           <div className="lg:col-span-1">
-            <div className="bg-white rounded-lg shadow-md p-6 sticky top-24">
+            <motion.div
+              className="bg-white rounded-lg shadow-md p-6 sticky top-24"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
               <h2 className="text-xl font-bold text-gray-900 mb-4">Order Summary</h2>
               
               <div className="space-y-3 mb-6 max-h-64 overflow-y-auto">
@@ -340,10 +409,10 @@ export function Checkout() {
                   <span>${(total * 1.1).toFixed(2)}</span>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </main>
-    </div>
+    </motion.div>
   )
 }
