@@ -1,8 +1,8 @@
 // View Transitions API wrapper
 export function navigateWithTransition(callback: () => void) {
   if ('startViewTransition' in document) {
-    // @ts-expect-error - startViewTransition is not yet in TS types
-    document.startViewTransition(callback)
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    ;(document as any).startViewTransition(callback)
   } else {
     callback()
   }

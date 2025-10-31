@@ -17,8 +17,8 @@ function useViewTransition() {
     if (prevLocationRef.current.pathname !== location.pathname) {
       // Check if View Transitions API is supported
       if ('startViewTransition' in document) {
-        // @ts-expect-error - startViewTransition is not yet in TS types
-        document.startViewTransition(() => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        ;(document as any).startViewTransition(() => {
           // React Router will handle the navigation
           prevLocationRef.current = location
         })
